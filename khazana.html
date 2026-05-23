@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>खज़ाना - VD Market, Ujjain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --gold: #FFD700;
+      --magenta: #E91E8C;
+      --deep-red: #C0003C;
+      --emerald: #00A86B;
+      --sky: #00BFFF;
+      --cream: #FFF8E7;
+      --dark: #1A0A00;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ======= HEADER ======= */
+    header {
+      background: linear-gradient(135deg, #C0003C 0%, #FF6B00 40%, #FFD700 80%, #E91E8C 100%);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .top-bar {
+      background: var(--deep-red);
+      text-align: center;
+      padding: 6px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ======= LOGO ======= */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo-svg-wrap svg {
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35));
+    }
+
+    .logo-text h1 {
+      font-family: 'Yatra One', cursive;
+      font-size: 3.2rem;
+      color: #fff;
+      text-shadow: 3px 3px 0 var(--deep-red), 6px 6px 0 rgba(0,0,0,0.2);
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+
+    .logo-text .tagline {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 0.95rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 2px;
+      letter-spacing: 1px;
+    }
+
+    .logo-text .sub-en {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    /* ======= NAV ======= */
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 30px;
+      border: 2px solid rgba(255,255,255,0.5);
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    nav a:hover {
+      background: #fff;
+      color: var(--deep-red);
+      border-color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* ======= HERO ======= */
+    .hero {
+      background: linear-gradient(160deg, #FF6B00 0%, #FFD700 50%, #E91E8C 100%);
+      padding: 70px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '🌸';
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.08;
+      top: -20px;
+      left: -20px;
+      animation: spin 20s linear infinite;
+    }
+    .hero::after {
+      content: '✦';
+      position: absolute;
+      font-size: 12rem;
+      opacity: 0.06;
+      bottom: -30px;
+      right: 20px;
+      color: #fff;
+      animation: spin 15s linear infinite reverse;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--deep-red);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+
+    .hero h2 {
+      font-family: 'Yatra One', cursive;
+      font-size: 3.5rem;
+      color: #fff;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.92);
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-weight: 500;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: var(--gold);
+      padding: 14px 34px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--dark);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 13px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 3px solid #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: var(--saffron);
+      transform: translateY(-3px);
+    }
+
+    /* ======= DIVIDER ======= */
+    .divider {
+      height: 5px;
+      background: linear-gradient(90deg, var(--deep-red), var(--saffron), var(--gold), var(--magenta), var(--emerald), var(--sky), var(--deep-red));
+      background-size: 200% 100%;
+      animation: rainbow 4s linear infinite;
+    }
+
+    @keyframes rainbow { to { background-position: 200% 0; } }
+
+    /* ======= FABRICS SECTION ======= */
+    .section {
+      padding: 70px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-family: 'Yatra One', cursive;
+      font-size: 2.6rem;
+      color: var(--deep-red);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      display: block;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--saffron), var(--magenta));
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    .section-title p {
+      color: #666;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    /* ======= FABRIC CARDS ======= */
+    .fabric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+    }
+
+    .fabric-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .fabric-card:hover {
+      transform: translateY(-8px) rotate(1deg);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .fabric-card .card-top {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+
+    .fabric-card:nth-child(1) .card-top { background: linear-gradient(135deg, #8B4513, #D2691E); }
+    .fabric-card:nth-child(2) .card-top { background: linear-gradient(135deg, #228B22, #90EE90); }
+    .fabric-card:nth-child(3) .card-top { background: linear-gradient(135deg, #4169E1, #87CEEB); }
+
+    .fabric-card .card-body {
+      background: #fff;
+      padding: 22px;
+    }
+
+    .fabric-card h3 {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .fabric-card p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .fabric-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ======= WHY US ======= */
+    .why-section {
+      background: linear-gradient(135deg, var(--deep-red), var(--magenta));
+      padding: 70px 40px;
+      text-align: center;
+    }
+
+    .why-section h2 {
+      font-family: 'Yatra One', cursive;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .why-section > p {
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 18px;
+      padding: 30px 20px;
+      color: #fff;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+
+    .why-card:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-5px);
+    }
+
+    .why-card .icon { font-size: 3rem; margin-bottom: 12px; }
+    .why-card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .why-card p { font-size: 0.85rem; opacity: 0.85; line-height: 1.5; }
+
+    /* ======= OWNERS ======= */
+    .owners-section {
+      background: var(--cream);
+      padding: 70px 40px;
+      text-align: center;
+    }
+
+    .owners-grid {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .owner-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 40px rgba(192,0,60,0.12);
+      width: 260px;
+      border-top: 6px solid var(--saffron);
+      transition: transform 0.3s;
+    }
+
+    .owner-card:nth-child(2) { border-top-color: var(--magenta); }
+
+    .owner-card:hover { transform: translateY(-6px); }
+
+    .owner-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 16px;
+      box-shadow: 0 6px 20px rgba(255,107,0,0.3);
+    }
+
+    .owner-card:nth-child(2) .owner-avatar {
+      background: linear-gradient(135deg, var(--magenta), var(--deep-red));
+      box-shadow: 0 6px 20px rgba(233,30,140,0.3);
+    }
+
+    .owner-card h3 {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .owner-card p {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .owner-role {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    .owner-card:nth-child(2) .owner-role {
+      background: linear-gradient(135deg, var(--magenta), var(--deep-red));
+    }
+
+    /* ======= CONTACT ======= */
+    .contact-section {
+      background: linear-gradient(135deg, #FFD700 0%, #FF6B00 60%, #C0003C 100%);
+      padding: 70px 40px;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-family: 'Yatra One', cursive;
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .contact-section > p {
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 40px;
+    }
+
+    .contact-cards {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px 28px;
+      min-width: 220px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+
+    .contact-card:hover { transform: translateY(-5px); }
+
+    .contact-card .c-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-card h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #aaa;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .contact-card a {
+      color: var(--deep-red);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .contact-card a:hover { color: var(--saffron); }
+
+    /* ======= MAP BANNER ======= */
+    .map-banner {
+      background: var(--dark);
+      color: #fff;
+      padding: 30px 40px;
+      text-align: center;
+    }
+
+    .map-banner p {
+      font-size: 0.95rem;
+      opacity: 0.7;
+    }
+
+    .map-banner h3 {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    /* ======= FOOTER ======= */
+    footer {
+      background: var(--dark);
+      border-top: 5px solid var(--saffron);
+      padding: 30px 40px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Yatra One', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+
+    footer .footer-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+
+    footer .footer-links a:hover { color: var(--gold); }
+
+    /* ======= SCROLL ANIMATION ======= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======= FLOATING CTA ======= */
+    .float-cta {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--emerald);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 30px rgba(0,168,107,0.45);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    @media (max-width: 600px) {
+      .header-inner { padding: 16px 20px; }
+      .logo-text h1 { font-size: 2.2rem; }
+      .hero { padding: 50px 20px 60px; }
+      .hero h2 { font-size: 2.2rem; }
+      .section { padding: 50px 20px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating WhatsApp CTA -->
+<a class="float-cta" href="tel:9893473811">
+  📞 अभी कॉल करें
+</a>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  🎉 VD Market, Ujjain में आपका स्वागत है • जूट • कॉटन • ताइवान कपड़े उपलब्ध • खज़ाना — शानदार कपड़ों का बेजोड़ संग्रह 🎉
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <!-- SVG HINDI LOGO -->
+      <div class="logo-svg-wrap">
+        <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer ring -->
+          <circle cx="45" cy="45" r="43" fill="none" stroke="#FFD700" stroke-width="3.5"/>
+          <!-- Inner decorative ring -->
+          <circle cx="45" cy="45" r="37" fill="rgba(192,0,60,0.85)"/>
+          <!-- Decorative petals -->
+          <g transform="translate(45,45)">
+            <ellipse rx="6" ry="16" fill="#FFD700" opacity="0.9" transform="rotate(0)"/>
+            <ellipse rx="6" ry="16" fill="#FFD700" opacity="0.9" transform="rotate(45)"/>
+            <ellipse rx="6" ry="16" fill="#FFD700" opacity="0.9" transform="rotate(90)"/>
+            <ellipse rx="6" ry="16" fill="#FFD700" opacity="0.9" transform="rotate(135)"/>
+            <circle r="10" fill="#FF6B00"/>
+            <circle r="6" fill="#FFD700"/>
+          </g>
+          <!-- Hindi text खज़ाना -->
+          <text x="45" y="52" text-anchor="middle" font-family="'Yatra One', serif" font-size="13" fill="#fff" font-weight="bold">खज़ाना</text>
+          <!-- Bottom text -->
+          <text x="45" y="80" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#FFD700" letter-spacing="1">UJJAIN</text>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>खज़ाना</h1>
+        <div class="tagline">उत्तम वस्त्रों का अनुपम संग्रह</div>
+        <div class="sub-en">PREMIUM CLOTHING STORE</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#fabrics">कपड़े</a>
+      <a href="#owners">मालिक</a>
+      <a href="#contact">संपर्क</a>
+    </nav>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🌟 Ujjain का नं.1 कपड़ा स्टोर</div>
+  <h2>श्रेष्ठ वस्त्रों का<br/>खज़ाना मिलेगा यहाँ!</h2>
+  <p>पेंट, शर्ट और सूट के बेहतरीन कलेक्शन के साथ — जूट, कॉटन और ताइवान फैब्रिक में अनोखे डिज़ाइन।</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#contact">📞 अभी संपर्क करें</a>
+    <a class="btn-outline" href="#fabrics">🛍 कलेक्शन देखें</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FABRICS -->
+<section id="fabrics">
+  <div class="section">
+    <div class="section-title reveal">
+      <h2>हमारे प्रमुख कपड़े</h2>
+      <p>हर मौसम, हर मौके के लिए बेहतरीन फैब्रिक</p>
+    </div>
+    <div class="fabric-grid">
+      <div class="fabric-card reveal">
+        <div class="card-top">🌾</div>
+        <div class="card-body">
+          <h3>जूट (Jute)</h3>
+          <p>प्राकृतिक और टिकाऊ जूट के कपड़े — गर्मियों के लिए आदर्श। पर्यावरण-मित्र और स्टाइलिश।</p>
+          <span class="fabric-tag">ECO FRIENDLY</span>
+        </div>
+      </div>
+      <div class="fabric-card reveal">
+        <div class="card-top">🌿</div>
+        <div class="card-body">
+          <h3>कॉटन (Cotton)</h3>
+          <p>नरम, आरामदायक और हर दिन पहनने योग्य। ताज़गी भरी फीलिंग के साथ प्रीमियम क्वालिटी।</p>
+          <span class="fabric-tag">PREMIUM QUALITY</span>
+        </div>
+      </div>
+      <div class="fabric-card reveal">
+        <div class="card-top">✨</div>
+        <div class="card-body">
+          <h3>ताइवान (Taiwan)</h3>
+          <p>चमकदार फिनिश और शानदार बुनाई के साथ ताइवान फैब्रिक — खास मौकों के लिए परफेक्ट।</p>
+          <span class="fabric-tag">PARTY WEAR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section class="why-section">
+  <h2>खज़ाना क्यों चुनें?</h2>
+  <p>हम सिर्फ कपड़े नहीं बेचते — हम आपका विश्वास अर्जित करते हैं</p>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="icon">💎</div>
+      <h4>शानदार क्वालिटी</h4>
+      <p>हर कपड़ा सावधानी से चुना जाता है ताकि आप हमेशा बेस्ट पाएं।</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="icon">💰</div>
+      <h4>किफायती दाम</h4>
+      <p>बजट में रहकर भी स्टाइलिश दिखें — हमारे पास हर बजट के कपड़े हैं।</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="icon">🎨</div>
+      <h4>नए डिज़ाइन</h4>
+      <p>हर सीजन में ताज़े और ट्रेंडी डिज़ाइन लेकर आते हैं।</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="icon">🤝</div>
+      <h4>विश्वसनीय सेवा</h4>
+      <p>वर्षों का अनुभव और हज़ारों खुश ग्राहक हमारी पहचान हैं।</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OWNERS -->
+<section id="owners" class="owners-section">
+  <div class="section-title reveal">
+    <h2>हमारे स्वामी</h2>
+    <p>खज़ाना परिवार — आपकी सेवा में सदा तत्पर</p>
+  </div>
+  <div class="owners-grid">
+    <div class="owner-card reveal">
+      <div class="owner-avatar">👨‍💼</div>
+      <h3>बसंत खत्री</h3>
+      <p>खज़ाना के सह-संस्थापक</p>
+      <span class="owner-role">CO-OWNER</span>
+    </div>
+    <div class="owner-card reveal">
+      <div class="owner-avatar">👨‍💼</div>
+      <h3>दीपक खत्री</h3>
+      <p>खज़ाना के सह-संस्थापक</p>
+      <span class="owner-role">CO-OWNER</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <h2>📍 हमसे मिलें</h2>
+  <p>हम आपकी सेवा के लिए तैयार हैं — आज ही संपर्क करें!</p>
+  <div class="contact-cards">
+    <div class="contact-card reveal">
+      <div class="c-icon">📞</div>
+      <h4>Phone 1</h4>
+      <a href="tel:9893473811">98934 73811</a>
+      <p style="font-size:0.8rem;color:#aaa;margin-top:4px;">बसंत खत्री</p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="c-icon">📱</div>
+      <h4>Phone 2</h4>
+      <a href="tel:9425984808">94259 84808</a>
+      <p style="font-size:0.8rem;color:#aaa;margin-top:4px;">दीपक खत्री</p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="c-icon">📍</div>
+      <h4>Address</h4>
+      <p>VD Market, Ujjain<br/>मध्य प्रदेश, भारत</p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="c-icon">⏰</div>
+      <h4>Timings</h4>
+      <p>सोम–शनि<br/>10:00 AM – 8:00 PM</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAP BANNER -->
+<div class="map-banner">
+  <h3>🗺 VD Market, Ujjain में खोजें</h3>
+  <p>Google Maps पर "खज़ाना VD Market Ujjain" सर्च करें और हम तक पहुँचें</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">खज़ाना</div>
+  <div class="footer-links">
+    <a href="#fabrics">कपड़े</a>
+    <a href="#owners">मालिक</a>
+    <a href="#contact">संपर्क</a>
+  </div>
+  <p>© 2026 खज़ाना — All Rights Reserved | VD Market, Ujjain | Owned by Basant Khatri & Deepak Khatri</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
